@@ -125,7 +125,7 @@
   <header class="bg-white/90 backdrop-blur-md border-b border-clean-border sticky top-0 z-40">
     <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
       
-      <!-- 로고 (깔끔한 책 픽토그램 SVG) -->
+      <!-- 로고 -->
       <div class="flex items-center gap-2.5 cursor-pointer" onclick="goToHome()">
         <div class="w-8 h-8 rounded-lg bg-stone-900 text-white flex items-center justify-center shadow-xs">
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -139,7 +139,7 @@
         </div>
       </div>
 
-      <!-- 상단 우측: 내 프로필 & 관리자 설정 버튼 -->
+      <!-- 상단 우측: 내 프로필 버튼 -->
       <div class="flex items-center gap-2">
         <button id="userProfileBtn" onclick="openProfileModal()" class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-clean-border bg-white hover:bg-stone-50 transition text-xs">
           <span id="navCharIcon" class="text-sm">🐱</span>
@@ -340,19 +340,19 @@
 
       <div class="space-y-3 text-xs">
         <div>
-          <label class="block font-semibold text-stone-700 mb-1">닉네임</label>
-          <input type="text" id="profileNicknameInput" maxlength="12" class="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-stone-300">
+          <label class="block font-semibold text-stone-700 mb-1">닉네임 (아이디)</label>
+          <input type="text" id="profileNicknameInput" maxlength="12" placeholder="본인 닉네임 입력" class="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-stone-300">
         </div>
 
         <div>
-          <label class="block font-semibold text-stone-700 mb-1">비밀번호 (4자리 회원코드)</label>
+          <label class="block font-semibold text-stone-700 mb-1">비밀번호 (회원코드)</label>
           <div class="relative">
-            <input type="password" id="profileCodeInput" maxlength="8" class="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-stone-300 tracking-widest font-mono">
+            <input type="password" id="profileCodeInput" maxlength="8" placeholder="비밀번호 설정 및 확인" class="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-stone-300 tracking-widest font-mono">
             <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-2.5 text-stone-400 hover:text-stone-700">
               <i id="pwEyeIcon" class="fa-solid fa-eye text-xs"></i>
             </button>
           </div>
-          <span class="text-[10px] text-stone-400 mt-1 block">내가 쓴 글/댓글을 수정하고 보호하는 비밀번호입니다. (외부에 비공개)</span>
+          <span class="text-[10px] text-stone-400 mt-1 block">아이디-비밀번호 짝이 일치해야 내 프로필과 글을 수정·삭제할 수 있습니다.</span>
         </div>
 
         <div>
@@ -374,8 +374,11 @@
         </div>
       </div>
 
-      <div class="pt-2">
-        <button onclick="saveProfile()" class="w-full py-3 bg-stone-900 hover:bg-stone-800 text-white rounded-xl text-xs font-semibold shadow-xs transition">
+      <div class="pt-2 flex items-center gap-2">
+        <button type="button" onclick="deleteProfileAndReset()" class="px-3 py-3 border border-red-200 text-red-600 hover:bg-red-50 rounded-xl text-xs font-semibold transition whitespace-nowrap">
+          프로필 삭제
+        </button>
+        <button onclick="saveProfile()" class="flex-1 py-3 bg-stone-900 hover:bg-stone-800 text-white rounded-xl text-xs font-semibold shadow-xs transition">
           프로필 저장
         </button>
       </div>
@@ -682,9 +685,9 @@
   <!-- ==================== 자바스크립트 로직 ==================== -->
   <script>
     /* ====================================================================
-       ★ 구글 스프레드시트 배포 URL (이곳 따옴표 안에 URL을 넣어주세요)
+       ★ 구글 스프레드시트 배포 URL
        ==================================================================== */
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwrO5BO_c5GPaGkBf45xUgvtjCMCEocXw1KoamBRGUXd-2QDXRxHBGuVrfkCO6CyjpI/exec'; 
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwrO5BO_c5GPaGkBf45xUgvtjCMCEocXw1KoamBRGUXd-2QDXRxHBGuVrfkCO6CyjpI/exec';
 
     /* 기본 데이터 구조 */
     const STORAGE_KEY_DATA = 'seoro_bookclub_data_v2';
@@ -723,14 +726,12 @@
         fetchRemoteData(true);
       }
 
-      // 화면으로 다시 돌아올 때 최신 데이터 자동 동기화
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden && SCRIPT_URL) {
           fetchRemoteData(true);
         }
       });
 
-      // 15초마다 주기적으로 다른 기기의 새 글 동기화
       setInterval(() => {
         if (!document.hidden && SCRIPT_URL) {
           fetchRemoteData(true);
@@ -757,13 +758,17 @@
       };
     }
 
-    /* 원격 라운지 데이터로부터 스탠딩 이미지 URL만 역동기화 */
+    /* 원격 라운지 데이터로부터 스탠딩 이미지 URL만 역동기화 (비밀번호 일치 시) */
     function syncUserProfileFromRemote() {
       if (!state.user || !state.data || !state.data.lounge) return;
       const myRecord = state.data.lounge.find(l => l.nickname === state.user.nickname);
-      if (myRecord && myRecord.customImageUrl && !state.user.customImageUrl) {
-        state.user.customImageUrl = myRecord.customImageUrl;
-        localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(state.user));
+      if (myRecord) {
+        // 기존 회원(코드 미등록)이거나 비밀번호가 일치할 때만 이미지 복원
+        const codeMatches = !myRecord.code || myRecord.code === state.user.code;
+        if (codeMatches && myRecord.customImageUrl && !state.user.customImageUrl) {
+          state.user.customImageUrl = myRecord.customImageUrl;
+          localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(state.user));
+        }
       }
     }
 
@@ -865,7 +870,6 @@
         card.className = 'rounded-2xl p-3.5 border border-clean-border shadow-xs flex items-center gap-3 transition hover:shadow-sm';
         card.style.backgroundColor = bg;
 
-        // 세로형 스탠딩 캐릭터 슬롯
         let charHtml = '';
         if (m.customImageUrl) {
           charHtml = `
@@ -903,7 +907,7 @@
       });
     }
 
-    /* 책꽂이 (화이트 미니멀 서재) 렌더링 */
+    /* 책꽂이 렌더링 */
     function renderBookshelf() {
       const container = document.getElementById('bookshelfList');
       if (!container) return;
@@ -918,7 +922,6 @@
         return;
       }
 
-      // 책등용 감성 파스텔-어스 톤 색상 팔레트
       const spineColors = [
         'bg-amber-50/90 border-amber-200 text-stone-800',
         'bg-stone-100/90 border-stone-300 text-stone-800',
@@ -937,7 +940,6 @@
         const colorClass = spineColors[idx % spineColors.length];
 
         if (book.coverUrl) {
-          // 표지 이미지가 있는 경우
           spine.innerHTML = `
             <div class="w-24 sm:w-28 h-36 sm:h-40 rounded-lg overflow-hidden shadow-sm border border-stone-200 bg-white relative transition group-hover:shadow-md">
               <img src="${escapeHtml(book.coverUrl)}" alt="${escapeHtml(book.title)}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/120x160/F5F2EB/2C241D?text=Book';">
@@ -951,7 +953,6 @@
             </div>
           `;
         } else {
-          // 감성 책등 디자인 (세로 줄무늬 및 북스파인 라인 포인트)
           spine.innerHTML = `
             <div class="w-20 sm:w-24 h-36 sm:h-40 rounded-lg ${colorClass} border shadow-xs p-2.5 flex flex-col justify-between transition-all group-hover:border-stone-400 group-hover:shadow-sm relative overflow-hidden">
               <div class="absolute left-1.5 top-0 bottom-0 w-[1px] bg-stone-300/60"></div>
@@ -1007,7 +1008,7 @@
       renderQuotesFeed(book);
     }
 
-    /* 발췌문 피드 (무조건 페이지 번호 순 오름차순 정렬) */
+    /* 발췌문 피드 */
     function renderQuotesFeed(book) {
       const feedList = document.getElementById('quotesFeedList');
       const badge = document.getElementById('quotesCountBadge');
@@ -1027,7 +1028,6 @@
         return;
       }
 
-      // 페이지 번호 순 자동 정렬
       quotes.sort((a, b) => (Number(a.page) || 0) - (Number(b.page) || 0));
 
       quotes.forEach(quote => {
@@ -1044,7 +1044,6 @@
 
       const isMyQuote = (state.user && quote.authorNickname === state.user.nickname);
 
-      // 내 현재 도서 독서 위치(페이지) 확인 (스포일러 방지)
       const currentBook = state.data.books.find(b => b.id === state.currentBookId);
       const myLoungeRecord = state.data.lounge.find(l => 
         l.nickname === (state.user ? state.user.nickname : '') && 
@@ -1054,7 +1053,6 @@
       const myCurrentPage = myLoungeRecord ? (myLoungeRecord.isCompleted ? 999999 : (Number(myLoungeRecord.currentPage) || 0)) : 0;
       const isSpoiler = (Number(quote.page) > myCurrentPage);
 
-      // 닉네임만 표시 (비밀번호/코드는 비공개) + 본인 작성 글 수정/삭제 액션
       const repliesHtml = (quote.replies || []).map(r => {
         const isMyReply = (state.user && r.authorNickname === state.user.nickname);
         return `
@@ -1118,7 +1116,6 @@
         </div>
 
         <div>
-          <!-- 자연스럽고 부담 없는 본문 인용 크기 (text-sm font-serif-kr) -->
           <blockquote id="quote-body-${quote.id}" class="text-[13.5px] font-serif-kr text-stone-800 leading-relaxed p-3.5 bg-brand-50/60 rounded-xl border-l-[3px] border-stone-700 italic select-text">
             ${escapeHtml(quote.text)}
           </blockquote>
@@ -1154,7 +1151,6 @@
         </div>
       `;
 
-      // 스포일러 대상인 경우 블러 래핑 및 해제 오버레이 추가
       if (isSpoiler) {
         const innerContent = card.innerHTML;
         card.innerHTML = `
@@ -1182,7 +1178,6 @@
       return card;
     }
 
-    /* 스포일러 블러 원클릭 해제 */
     function unmaskSpoiler(quoteId) {
       const wrapper = document.getElementById(`spoiler-wrapper-${quoteId}`);
       const curtain = document.getElementById(`spoiler-curtain-${quoteId}`);
@@ -1193,7 +1188,6 @@
       }
     }
 
-    /* 텍스트 드래그 인용 답글 열기 */
     function handleQuoteSelection(quoteId) {
       setTimeout(() => {
         const selection = window.getSelection();
@@ -1227,7 +1221,32 @@
         return;
       }
 
-      function submitDirectReply(quoteId) {
+      const book = state.data.books.find(b => b.id === state.currentBookId);
+      if (!book) return;
+      const quote = (book.quotes || []).find(q => q.id === quoteId);
+      if (!quote) return;
+
+      if (!quote.replies) quote.replies = [];
+
+      const now = new Date();
+      const dateStr = `${now.getMonth() + 1}.${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      quote.replies.push({
+        id: 'r-' + Date.now(),
+        quotedText: snippet,
+        text: text,
+        authorNickname: state.user.nickname,
+        characterEmoji: state.user.characterEmoji || '🐱',
+        createdAt: dateStr
+      });
+
+      autoSync();
+      closeModal('quoteReplyModal');
+      renderQuotesFeed(book);
+      showToast('인용 답글이 등록되었습니다!');
+    }
+
+    function submitDirectReply(quoteId) {
       const inputEl = document.getElementById(`direct-reply-input-${quoteId}`);
       if (!inputEl) return;
       const text = inputEl.value.trim();
@@ -1259,31 +1278,6 @@
       autoSync();
       renderQuotesFeed(book);
       showToast('댓글이 등록되었습니다!');
-    }
-
-      const book = state.data.books.find(b => b.id === state.currentBookId);
-      if (!book) return;
-      const quote = (book.quotes || []).find(q => q.id === quoteId);
-      if (!quote) return;
-
-      if (!quote.replies) quote.replies = [];
-
-      const now = new Date();
-      const dateStr = `${now.getMonth() + 1}.${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-
-      quote.replies.push({
-        id: 'r-' + Date.now(),
-        quotedText: snippet,
-        text: text,
-        authorNickname: state.user.nickname,
-        characterEmoji: state.user.characterEmoji || '🐱',
-        createdAt: dateStr
-      });
-
-      autoSync();
-      closeModal('quoteReplyModal');
-      renderQuotesFeed(book);
-      showToast('인용 답글이 등록되었습니다!');
     }
 
     /* ====================================================================
@@ -1433,7 +1427,6 @@
         replies: []
       });
 
-      // 입력창 초기화
       document.getElementById('inputQuotePage').value = '';
       document.getElementById('inputQuoteText').value = '';
       document.getElementById('inputQuoteNote').value = '';
@@ -1473,12 +1466,11 @@
     }
 
     /* ====================================================================
-       프로필 & 라운지 & 책 관리
+       프로필 & 라운지 & 책 관리 (아이디-비밀번호 검증 및 카드 승계)
        ==================================================================== */
     function openProfileModal() {
-      // 모달 열 때 이미 라운지에 등록된 이미지가 있다면 입력창에 자동 채움
       const existingLounge = (state.data && state.data.lounge) ? state.data.lounge.find(l => l.nickname === state.user.nickname) : null;
-      const currentImg = state.user.customImageUrl || (existingLounge ? existingLounge.customImageUrl : '');
+      const currentImg = state.user.customImageUrl || (existingLounge && (!existingLounge.code || existingLounge.code === state.user.code) ? existingLounge.customImageUrl : '');
       
       document.getElementById('profileNicknameInput').value = state.user.nickname;
       document.getElementById('profileCodeInput').value = state.user.code;
@@ -1514,25 +1506,71 @@
         showToast('닉네임을 입력해 주세요.');
         return;
       }
-
-      // 이미지 입력칸이 비어 있어도 기존 라운지에 등록된 이미지 URL이 있다면 보존
-      const existingLounge = state.data.lounge.find(l => l.nickname === nickname);
-      if (!customImg && existingLounge && existingLounge.customImageUrl) {
-        customImg = existingLounge.customImageUrl;
+      if (!code || code.length < 4) {
+        showToast('4자리 이상 비밀번호(회원코드)를 입력해 주세요.');
+        return;
       }
 
       const oldNickname = state.user.nickname;
-      state.user.nickname = nickname;
-      state.user.code = code || '0000';
-      state.user.customImageUrl = customImg;
+      const oldCode = state.user.code;
 
+      // 1. 이미 해당 닉네임으로 등록된 라운지 프로필이 있을 경우 비밀번호 검증
+      const targetLoungeIdx = state.data.lounge.findIndex(l => l.nickname === nickname);
+      if (targetLoungeIdx !== -1) {
+        const targetRecord = state.data.lounge[targetLoungeIdx];
+        if (targetRecord.code && targetRecord.code !== code) {
+          showToast('이미 사용 중인 닉네임이며 비밀번호가 일치하지 않습니다.');
+          return;
+        }
+        // 비밀번호 일치 시, 기존에 저장된 스탠딩 이미지가 있으면 보존
+        if (!customImg && targetRecord.customImageUrl) {
+          customImg = targetRecord.customImageUrl;
+        }
+      }
+
+      // 2. 임시 닉네임(또는 이전 닉네임)에서 새 닉네임으로 바꿀 때 기존 라운지 카드·작성글 승계
+      if (oldNickname && oldNickname !== nickname) {
+        const oldLoungeIdx = state.data.lounge.findIndex(l => l.nickname === oldNickname && (!l.code || l.code === oldCode));
+        if (oldLoungeIdx !== -1) {
+          if (targetLoungeIdx === -1) {
+            state.data.lounge[oldLoungeIdx].nickname = nickname;
+            state.data.lounge[oldLoungeIdx].code = code;
+            state.data.lounge[oldLoungeIdx].characterEmoji = state.user.characterEmoji;
+            if (customImg) state.data.lounge[oldLoungeIdx].customImageUrl = customImg;
+          } else {
+            // 새 닉네임 카드가 이미 존재하면 중복 유령 카드 제거
+            state.data.lounge.splice(oldLoungeIdx, 1);
+          }
+        }
+
+        // 기존 발췌문과 댓글의 작성자명도 함께 승계
+        state.data.books.forEach(b => {
+          (b.quotes || []).forEach(q => {
+            if (q.authorNickname === oldNickname) {
+              q.authorNickname = nickname;
+              q.characterEmoji = state.user.characterEmoji;
+            }
+            (q.replies || []).forEach(r => {
+              if (r.authorNickname === oldNickname) {
+                r.authorNickname = nickname;
+                r.characterEmoji = state.user.characterEmoji;
+              }
+            });
+          });
+        });
+      }
+
+      state.user.nickname = nickname;
+      state.user.code = code;
+      state.user.customImageUrl = customImg;
       localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(state.user));
 
-      // 라운지 데이터에도 안전하게 동기화
-      const myLoungeIdx = state.data.lounge.findIndex(l => l.nickname === nickname);
-      if (myLoungeIdx !== -1) {
-        state.data.lounge[myLoungeIdx].characterEmoji = state.user.characterEmoji;
-        state.data.lounge[myLoungeIdx].customImageUrl = customImg;
+      // 3. 최종 라운지 정보 동기화
+      const finalLoungeIdx = state.data.lounge.findIndex(l => l.nickname === nickname);
+      if (finalLoungeIdx !== -1) {
+        state.data.lounge[finalLoungeIdx].code = code;
+        state.data.lounge[finalLoungeIdx].characterEmoji = state.user.characterEmoji;
+        state.data.lounge[finalLoungeIdx].customImageUrl = customImg;
       }
 
       autoSync();
@@ -1541,8 +1579,40 @@
       showToast('프로필이 저장되었습니다.');
     }
 
+    /* 프로필 및 라운지 카드 삭제 기능 */
+    function deleteProfileAndReset() {
+      const inputNick = document.getElementById('profileNicknameInput').value.trim() || state.user.nickname;
+      const inputCode = document.getElementById('profileCodeInput').value.trim();
+
+      const loungeIdx = state.data.lounge.findIndex(l => l.nickname === inputNick);
+      if (loungeIdx !== -1) {
+        const record = state.data.lounge[loungeIdx];
+        if (record.code && record.code !== inputCode) {
+          showToast('비밀번호가 일치하지 않아 프로필을 삭제할 수 없습니다.');
+          return;
+        }
+        state.data.lounge.splice(loungeIdx, 1);
+      }
+
+      // 기기 로컬 프로필도 새 기본 상태로 초기화
+      state.user = generateDefaultUser();
+      localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(state.user));
+
+      autoSync();
+      closeModal('profileModal');
+      renderApp();
+      showToast('프로필 및 라운지 기록이 삭제되었습니다.');
+    }
+
     /* 라운지 내 독서 위치 갱신 */
     function openUpdateLoungeModal() {
+      // 아직 자동 생성된 임시 닉네임(갈피XX) 상태면 프로필 설정을 먼저 유도
+      if (/^갈피\d{2}$/.test(state.user.nickname) && !state.data.lounge.some(l => l.nickname === state.user.nickname)) {
+        showToast('먼저 닉네임과 비밀번호를 설정해 주세요!');
+        openProfileModal();
+        return;
+      }
+
       const select = document.getElementById('loungeBookSelect');
       select.innerHTML = '';
 
@@ -1553,7 +1623,6 @@
         select.appendChild(opt);
       });
 
-      // 기존 등록 정보가 있으면 채우기
       const myRecord = state.data.lounge.find(l => l.nickname === state.user.nickname);
       const deleteBtn = document.getElementById('loungeDeleteBtn');
       let initColor = '#FFFFFF';
@@ -1580,6 +1649,11 @@
     function deleteLoungeStatus() {
       const idx = state.data.lounge.findIndex(l => l.nickname === state.user.nickname);
       if (idx !== -1) {
+        const record = state.data.lounge[idx];
+        if (record.code && record.code !== state.user.code) {
+          showToast('비밀번호가 일치하지 않아 삭제할 수 없습니다. 프로필을 확인해 주세요.');
+          return;
+        }
         state.data.lounge.splice(idx, 1);
         autoSync();
         closeModal('updateLoungeModal');
@@ -1630,12 +1704,24 @@
       const isCompleted = (document.getElementById('loungeCompletedSelect').value === 'true');
       const memo = document.getElementById('loungeMemoInput').value.trim();
 
+      if (!bookTitle) {
+        showToast('먼저 서재에 책을 등록해 주세요.');
+        return;
+      }
       if (!isCompleted && (isNaN(page) || page <= 0)) {
         showToast('현재 읽고 있는 페이지 번호를 입력해 주세요.');
         return;
       }
 
-      // 카드 색상 계산 (공란이나 잘못된 형식이면 기본 흰색 #FFFFFF)
+      const existingIdx = state.data.lounge.findIndex(l => l.nickname === state.user.nickname);
+      if (existingIdx !== -1) {
+        const existingRecord = state.data.lounge[existingIdx];
+        if (existingRecord.code && existingRecord.code !== state.user.code) {
+          showToast('비밀번호가 일치하지 않아 수정할 수 없습니다. 상단 프로필에서 비밀번호를 확인해 주세요.');
+          return;
+        }
+      }
+
       let finalColor = state.selectedCardColor || '#FFFFFF';
       const rawInput = document.getElementById('loungeColorInput').value.trim().replace('#', '');
       if (rawInput) {
@@ -1646,9 +1732,6 @@
         finalColor = '#FFFFFF';
       }
 
-      const existingIdx = state.data.lounge.findIndex(l => l.nickname === state.user.nickname);
-      
-      // 기기간 스탠딩 이미지 URL 보존 (내 기기에 없어도 기존 라운지에 있으면 유지)
       const preservedImage = state.user.customImageUrl || (existingIdx !== -1 ? state.data.lounge[existingIdx].customImageUrl : '');
       if (preservedImage && !state.user.customImageUrl) {
         state.user.customImageUrl = preservedImage;
@@ -1657,6 +1740,7 @@
 
       const loungeObj = {
         nickname: state.user.nickname,
+        code: state.user.code,
         bookTitle: bookTitle,
         currentPage: page || 1,
         isCompleted: isCompleted,
@@ -1758,17 +1842,13 @@
       showToast('도서 정보가 수정되었습니다.');
     }
 
-    /* 서재에서 책 완전히 삭제 */
     function deleteCurrentBook() {
       const bookIdx = state.data.books.findIndex(b => b.id === state.currentBookId);
       if (bookIdx === -1) return;
 
       const bookTitle = state.data.books[bookIdx].title;
 
-      // 해당 도서 삭제
       state.data.books.splice(bookIdx, 1);
-
-      // 라운지에 등록된 독서 위치 중 해당 책을 읽고 있던 기록도 정리
       state.data.lounge = state.data.lounge.filter(l => l.bookTitle !== bookTitle);
 
       autoSync();
@@ -1788,7 +1868,7 @@
 
       openModal('viewerSettingModal');
     }
-    
+
     function saveViewerSettings() {
       const book = state.data.books.find(b => b.id === state.currentBookId);
       if (!book) return;
