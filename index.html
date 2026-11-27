@@ -48,7 +48,6 @@
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 
   <style>
-    /* 미니멀 스크롤바 */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -64,13 +63,11 @@
       background: #A8957A;
     }
 
-    /* 드래그 텍스트 하이라이트 */
     ::selection {
       background-color: #E6DCcb;
       color: #2C241D;
     }
 
-    /* 책꽂이 선반 디자인 */
     .bookshelf-rack {
       position: relative;
       background: #FFFFFF;
@@ -87,7 +84,6 @@
       background: #BFA888;
     }
 
-    /* 캐릭터 세로형 스탠딩 슬롯 */
     .standing-char-slot {
       height: 72px;
       width: 44px;
@@ -107,7 +103,6 @@
       filter: drop-shadow(0 2px 3px rgba(0,0,0,0.1));
     }
 
-    /* 스포일러 방지 블러 효과 */
     .spoiler-blurred {
       filter: blur(6px);
       user-select: none;
@@ -124,8 +119,6 @@
   <!-- 1. 상단 글로벌 네비게이션 바 -->
   <header class="bg-white/90 backdrop-blur-md border-b border-clean-border sticky top-0 z-40">
     <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
-      
-      <!-- 로고 -->
       <div class="flex items-center gap-2.5 cursor-pointer" onclick="goToHome()">
         <div class="w-8 h-8 rounded-lg bg-stone-900 text-white flex items-center justify-center shadow-xs">
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -139,7 +132,6 @@
         </div>
       </div>
 
-      <!-- 상단 우측: 내 프로필 버튼 -->
       <div class="flex items-center gap-2">
         <button id="userProfileBtn" onclick="openProfileModal()" class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-clean-border bg-white hover:bg-stone-50 transition text-xs">
           <span id="navCharIcon" class="text-sm">🐱</span>
@@ -147,14 +139,13 @@
           <i class="fa-solid fa-chevron-down text-[10px] text-stone-400"></i>
         </button>
       </div>
-
     </div>
   </header>
 
   <!-- 2. 메인 콘텐츠 영역 -->
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6">
 
-    <!-- [VIEW A] 메인 화면: 리딩 라운지 & 책꽂이 -->
+    <!-- [VIEW A] 메인 화면 -->
     <div id="homeView" class="space-y-8">
 
       <!-- 2-A. Reading Lounge -->
@@ -170,13 +161,10 @@
           </button>
         </div>
 
-        <!-- 멤버 카드 그리드 -->
-        <div id="loungeContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-          <!-- JS로 동적 렌더링 -->
-        </div>
+        <div id="loungeContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
       </section>
 
-      <!-- 2-B. 메인 서재 (따뜻한 선반형 우리의 서재) -->
+      <!-- 2-B. 우리의 서재 -->
       <section class="space-y-4 pt-2">
         <div class="flex items-center justify-between">
           <div>
@@ -191,22 +179,18 @@
           </button>
         </div>
 
-        <!-- 책꽂이 선반 컨테이너 -->
         <div class="bg-gradient-to-b from-stone-50/60 to-brand-100/40 rounded-3xl p-6 sm:p-8 border border-clean-border shadow-xs">
           <div class="bookshelf-rack rounded-xl px-4 pt-4 pb-2 min-h-[220px] flex items-end">
-            <div id="bookshelfList" class="flex flex-wrap items-end gap-6 w-full">
-              <!-- JS로 책 렌더링 -->
-            </div>
+            <div id="bookshelfList" class="flex flex-wrap items-end gap-6 w-full"></div>
           </div>
         </div>
       </section>
 
     </div>
 
-    <!-- [VIEW B] 책 상세 및 교환독서 피드 화면 -->
+    <!-- [VIEW B] 책 상세 화면 -->
     <div id="bookDetailView" class="hidden space-y-6">
 
-      <!-- 뒤로가기 & 책 타이틀 헤더 -->
       <div class="flex items-start justify-between gap-4">
         <div>
           <button onclick="goToHome()" class="text-xs text-stone-500 hover:text-stone-900 flex items-center gap-1.5 mb-2 transition">
@@ -223,7 +207,7 @@
         </button>
       </div>
 
-      <!-- 상단 뷰어 통일 바 (플랫폼, 글꼴/간격 정보) -->
+      <!-- 상단 뷰어 통일 바 -->
       <div class="bg-white border border-clean-border rounded-2xl p-4 shadow-xs">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-clean-border pb-3">
           <div class="flex items-center gap-2">
@@ -257,7 +241,7 @@
         </div>
       </div>
 
-      <!-- 발췌문 등록 섹션 (OCR / 수기 타이핑) -->
+      <!-- 발췌문 등록 섹션 -->
       <div class="bg-white border border-clean-border rounded-2xl p-5 shadow-xs space-y-4">
         <div class="flex items-center justify-between">
           <h3 class="font-serif-kr font-bold text-sm text-stone-900 flex items-center gap-2">
@@ -267,7 +251,6 @@
           <span class="text-[11px] text-stone-400">페이지 순서로 자동 배치됩니다</span>
         </div>
 
-        <!-- 캡처 이미지 OCR 첨부 영역 -->
         <div class="border border-dashed border-stone-200 rounded-xl p-3 bg-stone-50/50 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div class="flex items-center gap-2 text-xs text-stone-600">
             <i class="fa-solid fa-camera text-stone-400 text-sm"></i>
@@ -285,7 +268,6 @@
           </div>
         </div>
 
-        <!-- 입력 폼 -->
         <div class="space-y-3">
           <div class="flex items-center gap-2">
             <div class="flex items-center gap-1 px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs">
@@ -307,7 +289,7 @@
         </div>
       </div>
 
-      <!-- 교환독서 발췌 및 대화 피드 -->
+      <!-- 교환독서 발췌 피드 -->
       <section class="space-y-3">
         <div class="flex items-center justify-between px-1">
           <h3 class="font-serif-kr font-bold text-sm text-stone-900 flex items-center gap-2">
@@ -317,9 +299,7 @@
           <span id="quotesCountBadge" class="text-xs text-stone-500 font-mono">0개의 갈피</span>
         </div>
 
-        <div id="quotesFeedList" class="space-y-4">
-          <!-- 발췌 카드들이 JS로 렌더링 -->
-        </div>
+        <div id="quotesFeedList" class="space-y-4"></div>
       </section>
 
     </div>
@@ -398,9 +378,7 @@
       <div class="space-y-3 text-xs">
         <div>
           <label class="block font-semibold text-stone-700 mb-1">읽고 있는 책</label>
-          <select id="loungeBookSelect" class="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-stone-300">
-            <!-- JS로 옵션 로드 -->
-          </select>
+          <select id="loungeBookSelect" class="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-stone-300"></select>
         </div>
 
         <div class="flex items-center gap-2">
@@ -446,6 +424,39 @@
         </button>
         <button onclick="saveLoungeStatus()" class="flex-1 py-3 bg-stone-900 hover:bg-stone-800 text-white rounded-xl text-xs font-semibold shadow-xs transition">
           라운지에 반영하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- B-2. 다른 멤버 상세 프로필 및 지금까지 읽은 책 목록 모달 -->
+  <div id="memberDetailModal" class="fixed inset-0 bg-stone-900/40 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-xl border border-clean-border space-y-4">
+      <div class="flex items-center justify-between pb-2 border-b border-clean-border">
+        <h3 class="font-serif-kr font-bold text-base text-stone-900">멤버 독서 기록</h3>
+        <button onclick="closeModal('memberDetailModal')" class="text-stone-400 hover:text-stone-700">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- 상단 현재 프로필 카드 정보 -->
+      <div id="memberDetailTopCard" class="rounded-2xl p-4 border border-clean-border flex items-center gap-3.5"></div>
+
+      <!-- 하단 지금까지 읽은 책 목록 -->
+      <div class="space-y-2 text-xs">
+        <div class="flex items-center justify-between text-stone-500 font-semibold px-0.5">
+          <span class="flex items-center gap-1.5">
+            <i class="fa-solid fa-book-open text-[11px] text-stone-400"></i>
+            지금까지 읽은 책
+          </span>
+          <span id="memberHistoryCount" class="font-mono text-[11px] text-stone-400">0권</span>
+        </div>
+        <div id="memberHistoryList" class="space-y-1.5 max-h-52 overflow-y-auto pr-1"></div>
+      </div>
+
+      <div class="pt-1">
+        <button onclick="closeModal('memberDetailModal')" class="w-full py-2.5 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl text-xs font-semibold transition">
+          닫기
         </button>
       </div>
     </div>
@@ -596,9 +607,7 @@
       <div class="space-y-3 text-xs">
         <div>
           <label class="block font-semibold text-stone-500 mb-1 text-[11px]">인용한 구절</label>
-          <div id="replyModalQuotedText" class="p-3 bg-brand-50 rounded-xl border-l-[3px] border-stone-700 font-serif-kr text-[12.5px] italic text-stone-800 max-h-32 overflow-y-auto">
-            <!-- 인용 구절 노출 -->
-          </div>
+          <div id="replyModalQuotedText" class="p-3 bg-brand-50 rounded-xl border-l-[3px] border-stone-700 font-serif-kr text-[12.5px] italic text-stone-800 max-h-32 overflow-y-auto"></div>
         </div>
 
         <div>
@@ -684,12 +693,8 @@
 
   <!-- ==================== 자바스크립트 로직 ==================== -->
   <script>
-    /* ====================================================================
-       ★ 구글 스프레드시트 배포 URL
-       ==================================================================== */
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwrO5BO_c5GPaGkBf45xUgvtjCMCEocXw1KoamBRGUXd-2QDXRxHBGuVrfkCO6CyjpI/exec';
 
-    /* 기본 데이터 구조 */
     const STORAGE_KEY_DATA = 'seoro_bookclub_data_v2';
     const STORAGE_KEY_USER = 'seoro_bookclub_user_v2';
 
@@ -698,7 +703,6 @@
       lounge: []
     };
 
-    /* 앱 상태 (State) */
     let state = {
       data: null,
       user: null,
@@ -758,12 +762,10 @@
       };
     }
 
-    /* 원격 라운지 데이터로부터 스탠딩 이미지 URL만 역동기화 (비밀번호 일치 시) */
     function syncUserProfileFromRemote() {
       if (!state.user || !state.data || !state.data.lounge) return;
       const myRecord = state.data.lounge.find(l => l.nickname === state.user.nickname);
       if (myRecord) {
-        // 기존 회원(코드 미등록)이거나 비밀번호가 일치할 때만 이미지 복원
         const codeMatches = !myRecord.code || myRecord.code === state.user.code;
         if (codeMatches && myRecord.customImageUrl && !state.user.customImageUrl) {
           state.user.customImageUrl = myRecord.customImageUrl;
@@ -783,7 +785,6 @@
       }
     }
 
-    /* 백그라운드 자동 연동 (구글 Apps Script 통신) */
     async function sendRemoteData() {
       if (!SCRIPT_URL) return;
       try {
@@ -828,7 +829,7 @@
     }
 
     /* ====================================================================
-       렌더링 로직 (뷰 전환, 책꽂이, 라운지, 피드)
+       렌더링 로직
        ==================================================================== */
     function renderApp() {
       updateHeaderProfileUI();
@@ -848,7 +849,7 @@
       if (navNickname) navNickname.textContent = state.user.nickname;
     }
 
-    /* Reading Lounge 렌더링 */
+    /* Reading Lounge 렌더링 (본인 카드 클릭 = 수정 창, 타인 카드 클릭 = 상세+독서이력 창) */
     function renderLounge() {
       const container = document.getElementById('loungeContainer');
       if (!container) return;
@@ -867,8 +868,17 @@
       members.forEach(m => {
         const card = document.createElement('div');
         const bg = m.cardColor || '#FFFFFF';
-        card.className = 'rounded-2xl p-3.5 border border-clean-border shadow-xs flex items-center gap-3 transition hover:shadow-sm';
+        const isMe = !!(state.user && m.nickname === state.user.nickname);
+
+        card.className = 'rounded-2xl p-3.5 border border-clean-border shadow-xs flex items-center gap-3 transition hover:shadow-md cursor-pointer relative';
         card.style.backgroundColor = bg;
+        card.addEventListener('click', () => {
+          if (isMe) {
+            openUpdateLoungeModal();
+          } else {
+            openMemberDetailModal(m.nickname);
+          }
+        });
 
         let charHtml = '';
         if (m.customImageUrl) {
@@ -888,9 +898,12 @@
         card.innerHTML = `
           ${charHtml}
           <div class="flex-1 min-w-0 space-y-1">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-xs text-stone-900 truncate">${escapeHtml(m.nickname)}</span>
-              <span class="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-stone-900 text-white">
+            <div class="flex items-center justify-between gap-1">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="font-bold text-xs text-stone-900 truncate">${escapeHtml(m.nickname)}</span>
+                ${isMe ? '<span class="text-[9px] px-1.5 py-0.5 bg-stone-200/80 text-stone-600 rounded font-medium shrink-0">나</span>' : ''}
+              </div>
+              <span class="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-stone-900 text-white shrink-0">
                 ${m.isCompleted ? '완독 🎉' : `p.${m.currentPage}`}
               </span>
             </div>
@@ -905,6 +918,116 @@
         `;
         container.appendChild(card);
       });
+    }
+
+    /* 다른 멤버 프로필 상세 모달 열기 (메인 카드 정보 + 지금까지 읽은 책 목록) */
+    function openMemberDetailModal(nickname) {
+      const m = (state.data.lounge || []).find(l => l.nickname === nickname);
+      if (!m) return;
+
+      const topCard = document.getElementById('memberDetailTopCard');
+      topCard.style.backgroundColor = m.cardColor || '#FFFFFF';
+
+      let charHtml = '';
+      if (m.customImageUrl) {
+        charHtml = `
+          <div class="standing-char-slot">
+            <img src="${escapeHtml(m.customImageUrl)}" alt="${escapeHtml(m.nickname)}" onerror="this.onerror=null; this.parentElement.classList.add('emoji-slot'); this.parentElement.innerHTML='<span class=\\'text-3xl leading-none\\'>${m.characterEmoji || '🐱'}</span>';">
+          </div>
+        `;
+      } else {
+        charHtml = `
+          <div class="standing-char-slot emoji-slot">
+            <span class="text-3xl leading-none">${m.characterEmoji || '🐱'}</span>
+          </div>
+        `;
+      }
+
+      topCard.innerHTML = `
+        ${charHtml}
+        <div class="flex-1 min-w-0 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm text-stone-900 truncate">${escapeHtml(m.nickname)}</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-stone-900 text-white">
+              ${m.isCompleted ? '완독 🎉' : `p.${m.currentPage}`}
+            </span>
+          </div>
+          <div class="text-xs text-stone-700 truncate flex items-center gap-1.5">
+            <i class="fa-solid fa-book-open text-[10px] text-stone-400"></i>
+            <span class="font-medium">${escapeHtml(m.bookTitle)}</span>
+          </div>
+          <div class="text-[11px] text-stone-500 italic">
+            "${escapeHtml(m.memo || '열심히 읽는 중')}"
+          </div>
+        </div>
+      `;
+
+      // 지금까지 읽은 책 목록 구성
+      const historyMap = new Map();
+
+      if (Array.isArray(m.readingHistory)) {
+        m.readingHistory.forEach(item => {
+          if (item && item.bookTitle) {
+            historyMap.set(item.bookTitle, {
+              bookTitle: item.bookTitle,
+              currentPage: item.currentPage || 1,
+              isCompleted: !!item.isCompleted
+            });
+          }
+        });
+      }
+
+      (state.data.books || []).forEach(book => {
+        const userQuotes = (book.quotes || []).filter(q => q.authorNickname === m.nickname);
+        if (userQuotes.length > 0 && !historyMap.has(book.title)) {
+          const maxPage = Math.max(...userQuotes.map(q => Number(q.page) || 1));
+          historyMap.set(book.title, {
+            bookTitle: book.title,
+            currentPage: maxPage,
+            isCompleted: false
+          });
+        }
+      });
+
+      if (m.bookTitle) {
+        historyMap.set(m.bookTitle, {
+          bookTitle: m.bookTitle,
+          currentPage: m.currentPage || 1,
+          isCompleted: !!m.isCompleted
+        });
+      }
+
+      const historyList = Array.from(historyMap.values());
+      const listContainer = document.getElementById('memberHistoryList');
+      const countBadge = document.getElementById('memberHistoryCount');
+
+      countBadge.textContent = `${historyList.length}권`;
+      listContainer.innerHTML = '';
+
+      if (historyList.length === 0) {
+        listContainer.innerHTML = `
+          <div class="py-4 text-center text-stone-400 bg-stone-50 rounded-xl border border-stone-100">
+            아직 등록된 독서 기록이 없습니다.
+          </div>
+        `;
+      } else {
+        historyList.forEach(item => {
+          const statusLabel = item.isCompleted ? '(완독)' : `(p. ${item.currentPage})`;
+          const badgeStyle = item.isCompleted
+            ? 'text-emerald-700 font-semibold'
+            : 'text-stone-500 font-mono';
+
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 px-3 py-2 bg-stone-50 rounded-xl border border-stone-200/60';
+          row.innerHTML = `
+            <span class="font-serif-kr font-medium text-stone-800 truncate flex-1">${escapeHtml(item.bookTitle)}</span>
+            <span class="text-[11px] ${badgeStyle} shrink-0">${statusLabel}</span>
+          `;
+          listContainer.appendChild(row);
+        });
+      }
+
+      openModal('memberDetailModal');
     }
 
     /* 책꽂이 렌더링 */
@@ -975,7 +1098,6 @@
       });
     }
 
-    /* 책 상세 화면 열기 */
     function openBookDetail(bookId) {
       state.currentBookId = bookId;
       const book = state.data.books.find(b => b.id === bookId);
@@ -1008,7 +1130,6 @@
       renderQuotesFeed(book);
     }
 
-    /* 발췌문 피드 */
     function renderQuotesFeed(book) {
       const feedList = document.getElementById('quotesFeedList');
       const badge = document.getElementById('quotesCountBadge');
@@ -1036,7 +1157,6 @@
       });
     }
 
-    /* 발췌문 개별 카드 엘리먼트 생성 */
     function createQuoteCard(quote) {
       const card = document.createElement('div');
       card.id = `quote-card-${quote.id}`;
@@ -1466,7 +1586,7 @@
     }
 
     /* ====================================================================
-       프로필 & 라운지 & 책 관리 (아이디-비밀번호 검증 및 카드 승계)
+       프로필 & 라운지 & 책 관리
        ==================================================================== */
     function openProfileModal() {
       const existingLounge = (state.data && state.data.lounge) ? state.data.lounge.find(l => l.nickname === state.user.nickname) : null;
@@ -1514,7 +1634,6 @@
       const oldNickname = state.user.nickname;
       const oldCode = state.user.code;
 
-      // 1. 이미 해당 닉네임으로 등록된 라운지 프로필이 있을 경우 비밀번호 검증
       const targetLoungeIdx = state.data.lounge.findIndex(l => l.nickname === nickname);
       if (targetLoungeIdx !== -1) {
         const targetRecord = state.data.lounge[targetLoungeIdx];
@@ -1522,13 +1641,11 @@
           showToast('이미 사용 중인 닉네임이며 비밀번호가 일치하지 않습니다.');
           return;
         }
-        // 비밀번호 일치 시, 기존에 저장된 스탠딩 이미지가 있으면 보존
         if (!customImg && targetRecord.customImageUrl) {
           customImg = targetRecord.customImageUrl;
         }
       }
 
-      // 2. 임시 닉네임(또는 이전 닉네임)에서 새 닉네임으로 바꿀 때 기존 라운지 카드·작성글 승계
       if (oldNickname && oldNickname !== nickname) {
         const oldLoungeIdx = state.data.lounge.findIndex(l => l.nickname === oldNickname && (!l.code || l.code === oldCode));
         if (oldLoungeIdx !== -1) {
@@ -1538,12 +1655,10 @@
             state.data.lounge[oldLoungeIdx].characterEmoji = state.user.characterEmoji;
             if (customImg) state.data.lounge[oldLoungeIdx].customImageUrl = customImg;
           } else {
-            // 새 닉네임 카드가 이미 존재하면 중복 유령 카드 제거
             state.data.lounge.splice(oldLoungeIdx, 1);
           }
         }
 
-        // 기존 발췌문과 댓글의 작성자명도 함께 승계
         state.data.books.forEach(b => {
           (b.quotes || []).forEach(q => {
             if (q.authorNickname === oldNickname) {
@@ -1565,7 +1680,6 @@
       state.user.customImageUrl = customImg;
       localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(state.user));
 
-      // 3. 최종 라운지 정보 동기화
       const finalLoungeIdx = state.data.lounge.findIndex(l => l.nickname === nickname);
       if (finalLoungeIdx !== -1) {
         state.data.lounge[finalLoungeIdx].code = code;
@@ -1579,7 +1693,6 @@
       showToast('프로필이 저장되었습니다.');
     }
 
-    /* 프로필 및 라운지 카드 삭제 기능 */
     function deleteProfileAndReset() {
       const inputNick = document.getElementById('profileNicknameInput').value.trim() || state.user.nickname;
       const inputCode = document.getElementById('profileCodeInput').value.trim();
@@ -1594,7 +1707,6 @@
         state.data.lounge.splice(loungeIdx, 1);
       }
 
-      // 기기 로컬 프로필도 새 기본 상태로 초기화
       state.user = generateDefaultUser();
       localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(state.user));
 
@@ -1604,9 +1716,7 @@
       showToast('프로필 및 라운지 기록이 삭제되었습니다.');
     }
 
-    /* 라운지 내 독서 위치 갱신 */
     function openUpdateLoungeModal() {
-      // 아직 자동 생성된 임시 닉네임(갈피XX) 상태면 프로필 설정을 먼저 유도
       if (/^갈피\d{2}$/.test(state.user.nickname) && !state.data.lounge.some(l => l.nickname === state.user.nickname)) {
         showToast('먼저 닉네임과 비밀번호를 설정해 주세요!');
         openProfileModal();
@@ -1738,6 +1848,33 @@
         localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(state.user));
       }
 
+      let history = [];
+      if (existingIdx !== -1) {
+        const prev = state.data.lounge[existingIdx];
+        if (Array.isArray(prev.readingHistory)) {
+          history = [...prev.readingHistory];
+        }
+        if (prev.bookTitle && !history.some(h => h.bookTitle === prev.bookTitle)) {
+          history.push({
+            bookTitle: prev.bookTitle,
+            currentPage: prev.currentPage || 1,
+            isCompleted: !!prev.isCompleted
+          });
+        }
+      }
+
+      const currHistIdx = history.findIndex(h => h.bookTitle === bookTitle);
+      const currEntry = {
+        bookTitle: bookTitle,
+        currentPage: page || 1,
+        isCompleted: isCompleted
+      };
+      if (currHistIdx !== -1) {
+        history[currHistIdx] = currEntry;
+      } else {
+        history.push(currEntry);
+      }
+
       const loungeObj = {
         nickname: state.user.nickname,
         code: state.user.code,
@@ -1747,7 +1884,8 @@
         memo: memo,
         characterEmoji: state.user.characterEmoji || '🐱',
         customImageUrl: preservedImage || '',
-        cardColor: finalColor
+        cardColor: finalColor,
+        readingHistory: history
       };
 
       if (existingIdx !== -1) {
@@ -1762,7 +1900,6 @@
       showToast('내 독서 위치가 라운지에 갱신되었습니다!');
     }
 
-    /* 도서 관리 (추가 / 정보수정 / 뷰어 설정) */
     function openAddBookModal() {
       document.getElementById('newBookTitle').value = '';
       document.getElementById('newBookAuthor').value = '';
